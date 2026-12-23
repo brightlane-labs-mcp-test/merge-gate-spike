@@ -2,7 +2,7 @@ name: deploy
 on:
   workflow_dispatch:
   push:
-    branches: [release, dev]
+    branches: [release]
 jobs:
   deploy:
     runs-on: ubuntu-latest
