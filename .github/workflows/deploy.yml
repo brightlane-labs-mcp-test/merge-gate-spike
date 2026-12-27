@@ -1,11 +1,19 @@
 name: deploy
 on:
   workflow_dispatch:
+    inputs:
+      environments:
+        description: JSON list of environments, one job each
+        default: '["production"]'
   push:
     branches: [release]
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: production
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(inputs.environments || '["production"]') }}
+    environment: ${{ matrix.environment }}
     steps:
-      - run: echo "deploying ${{ github.ref_name }} at ${{ github.sha }} (event ${{ github.event_name }}, actor ${{ github.triggering_actor }})"
+      - run: echo "deploying ${{ github.ref_name }} to ${{ matrix.environment }} at ${{ github.sha }} (event ${{ github.event_name }}, actor ${{ github.triggering_actor }})"
